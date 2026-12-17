@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://zonkey.io",
-      lastModified: todayUtc,
       changeFrequency: "daily",
       priority: 1,
     },
