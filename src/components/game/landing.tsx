@@ -29,9 +29,11 @@ export function Landing({
   return (
     <div className="mx-auto grid w-full max-w-5xl flex-1 content-center gap-7 py-8 animate-in fade-in duration-500 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:py-20">
       <div className="text-center lg:text-left">
-        <p className="eyebrow mb-4 text-primary glow">Your daily word safari</p>
-        <h1 className="glitch font-pixel text-[clamp(1.6rem,7.5vw,3.25rem)] leading-[1.35]">
-          Meet in<br /><span className="text-primary">the middle</span>
+        <h1>
+          <span className="eyebrow mb-4 block text-primary glow">Zonkey · Daily word game</span>
+          <span className="glitch block font-pixel text-[clamp(1.6rem,7.5vw,3.25rem)] leading-[1.35]">
+            Meet in<br /><span className="text-primary">the middle</span>
+          </span>
         </h1>
         <p className="mt-4 text-sm tracking-[0.12em] text-muted-foreground uppercase">
           Pick your word · Reveal Zonkey&rsquo;s · Connect

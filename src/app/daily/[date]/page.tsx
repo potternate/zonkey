@@ -29,6 +29,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/daily/${date}` },
+    robots: { index: false, follow: true },
     openGraph: {
       title: `${title} | Zonkey`,
       description,

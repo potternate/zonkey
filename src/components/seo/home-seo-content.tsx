@@ -39,10 +39,28 @@ const questions = [
   },
 ] as const;
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Zonkey",
+  alternateName: ["zonkey.io", "Zonkey Game", "Zonkey Word Game"],
+  url: "https://zonkey.io",
+};
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Zonkey",
+  url: "https://zonkey.io",
+  logo: "https://zonkey.io/icon-512.png",
+  sameAs: ["https://github.com/potternate/zonkey"],
+};
+
 const videoGame = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   name: "Zonkey",
+  alternateName: "Zonkey Word Game",
   url: "https://zonkey.io",
   image: "https://zonkey.io/opengraph-image.png",
   description:
@@ -59,6 +77,11 @@ const videoGame = {
   isAccessibleForFree: true,
   inLanguage: "en",
   genre: ["Word game", "Puzzle game"],
+  publisher: {
+    "@type": "Organization",
+    name: "Zonkey",
+    url: "https://zonkey.io",
+  },
   offers: {
     "@type": "Offer",
     price: "0",
@@ -82,7 +105,17 @@ const faqPage = {
 export function HomeSeoContent() {
   return (
     <>
-      <section aria-labelledby="zonkey-faq" className="mx-auto mt-10 w-full max-w-3xl border-y">
+      <section aria-labelledby="about-zonkey" className="mx-auto mt-10 w-full max-w-3xl border-t pt-8">
+        <h2 id="about-zonkey" className="eyebrow text-primary">About Zonkey</h2>
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">
+          Zonkey is a free daily word association game at zonkey.io. Pick any starting word to reveal
+          Zonkey&rsquo;s word, then keep finding connecting words—like linking zebra and donkey into
+          zonkey—until you and the AI meet in the middle across three rounds in Daily, Unlimited,
+          Survival, or the Daily Archive.
+        </p>
+      </section>
+
+      <section aria-labelledby="zonkey-faq" className="mx-auto mt-8 w-full max-w-3xl border-y">
         <details className="group/faq">
           <summary className="flex min-h-14 list-none items-center justify-between gap-4 rounded-sm py-3 font-semibold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2">
             <span id="zonkey-faq">Zonkey FAQ</span>
@@ -109,6 +142,8 @@ export function HomeSeoContent() {
         </details>
       </section>
 
+      <JsonLd data={website} />
+      <JsonLd data={organization} />
       <JsonLd data={videoGame} />
       <JsonLd data={faqPage} />
     </>

@@ -50,6 +50,9 @@ export const metadata: Metadata = {
       "Start with your word, reveal Zonkey's, and connect over three rounds. Play the free Daily, Unlimited, or past Dailies in Archive.",
     images: ["/opengraph-image.png"],
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 const themeScript = `try{if(localStorage.getItem("${THEME_STORAGE_KEY}")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
